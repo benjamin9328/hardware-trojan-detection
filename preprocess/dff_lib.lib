@@ -1,0 +1,21 @@
+library(dff_lib) {
+  delay_model : none;
+
+  cell(dff) {
+    area : 1.0;
+
+    ff(IQ1, IQN) {
+      clocked_on : "CLK";
+      next_state : "D";
+      clear : "!RST_N";
+    }
+
+    pin(CLK) { direction : input; }
+    pin(RST_N) { direction : input; }
+    pin(D) { direction : input; }
+    pin(Q) {
+      direction : output;
+      function : "IQ1";
+    }
+  }
+}

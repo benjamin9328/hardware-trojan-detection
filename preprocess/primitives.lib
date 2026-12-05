@@ -1,0 +1,81 @@
+library(primitives_lib) {
+  delay_model : none;
+
+  cell(AND2) {
+    area : 1.0;
+    pin(A) { direction : input; }
+    pin(B) { direction : input; }
+    pin(Y) {
+      direction : output;
+      function : "A & B";
+    }
+  }
+
+  cell(OR2) {
+    area : 1.0;
+    pin(A) { direction : input; }
+    pin(B) { direction : input; }
+    pin(Y) {
+      direction : output;
+      function : "A | B";
+    }
+  }
+
+  cell(NAND2) {
+    area : 1.0;
+    pin(A) { direction : input; }
+    pin(B) { direction : input; }
+    pin(Y) {
+      direction : output;
+      function : "!(A & B)";
+    }
+  }
+
+  cell(NOR2) {
+    area : 1.0;
+    pin(A) { direction : input; }
+    pin(B) { direction : input; }
+    pin(Y) {
+      direction : output;
+      function : "!(A | B)";
+    }
+  }
+
+  cell(XOR2) {
+    area : 1.0;
+    pin(A) { direction : input; }
+    pin(B) { direction : input; }
+    pin(Y) {
+      direction : output;
+      function : "A ^ B";
+    }
+  }
+
+  cell(XNOR2) {
+    area : 1.0;
+    pin(A) { direction : input; }
+    pin(B) { direction : input; }
+    pin(Y) {
+      direction : output;
+      function : "!(A ^ B)";
+    }
+  }
+
+  cell(NOT) {
+    area : 1.0;
+    pin(A) { direction : input; }
+    pin(Y) {
+      direction : output;
+      function : "!A";
+    }
+  }
+
+  cell(BUF) {
+    area : 1.0;
+    pin(A) { direction : input; }
+    pin(Y) {
+      direction : output;
+      function : "A";
+    }
+  }
+}
