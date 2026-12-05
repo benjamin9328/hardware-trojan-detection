@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+.DS_Store
+venv/
+*.pt
+data/
+cada1031_final
+preprocess/convert_all
+tmp_yosys_output.v
