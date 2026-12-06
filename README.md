@@ -10,19 +10,6 @@ This is my solo entry (team `cada1031`) to **Problem A of the 2025 CAD Contest a
 (March – September 2025). Problem description and test cases:
 [iccad-contest.org/2025/Problems.html](https://www.iccad-contest.org/2025/Problems.html)
 
-## Results (final evaluation)
-
-| Metric | Value |
-| --- | --- |
-| Test cases | 60 hidden (40 Trojaned, 20 Trojan-free) |
-| Executed without crash or timeout | 60 / 60 |
-| Correct Trojaned / Trojan-free verdict | 44 / 60 |
-| Total score | **101.54 / 160** (63.5%) |
-
-Scoring: a case earns 2 points when the Trojaned / Trojan-free verdict is correct, plus
-the F1 score of the reported Trojan gates for Trojaned designs. See
-[Analysis and Future Work](#analysis-and-future-work) for a breakdown.
-
 ## Method
 
 ```
@@ -68,6 +55,22 @@ The thresholds were tuned on the contest test cases.
 bidirectional GCN, and compared focal loss with class-weighted cross-entropy. Expanding
 the node features from 16 to 18 and the hidden size from 32 to 36 gave the best accuracy.
 
+## Results (final evaluation, 60 hidden designs)
+
+| Metric | Value |
+| --- | --- |
+| Trojaned designs detected | **33 / 40** |
+| Mean gate-level recall on detected designs | **0.78** (14 designs at 1.0) |
+| Correct Trojaned / Trojan-free verdict | 44 / 60 |
+| Gate-level F1 on detected designs | mean 0.41, best 0.80 |
+| Executed without crash or timeout | 60 / 60 |
+| Total score | 101.54 / 160 |
+
+Scoring: a case earns 2 points when the Trojaned / Trojan-free verdict is correct, plus
+the F1 score of the reported Trojan gates for Trojaned designs. The main weakness is
+precision (false-positive gates and false alarms on Trojan-free designs); see
+[Analysis and Future Work](#analysis-and-future-work).
+
 ## Analysis and Future Work
 
 **Breakdown of the hidden test set.**
@@ -101,17 +104,18 @@ designs the model found every Trojan gate (recall 1.0) but also flagged many cle
 4. **Richer structural features.** Add controllability / observability (SCOAP) and
    signal-probability features, which are known indicators of rarely activated Trojan
    triggers.
-5. **More diverse training data.** Insert Trojans into more host designs and synthesize
-   each design with several tools and settings (e.g., Yosys and Genus) so the model does not
-   overfit to one synthesis style.
+5. **More diverse training data.** Insert Trojans into more host designs and vary
+   synthesis settings and cell libraries more widely, so the model does not overfit to one
+   synthesis style.
 
 ## Training data
 
 The contest provides Trojan RTL definitions and 30 public netlists with reference
 answers. To get more labeled training data, I inserted Trojan circuits into host designs
 (including AES-128 Trojan benchmarks from [Trust-Hub](https://trust-hub.org/)),
-synthesized them into contest-style netlists with Yosys, and labeled the Trojan gates by
-their instance-name prefix. The datasets themselves are not included in this repository.
+synthesized them into contest-style netlists with Yosys and Cadence Genus, and labeled
+the Trojan gates by their instance-name prefix. The datasets themselves are not included
+in this repository.
 
 ## Repository Structure
 
